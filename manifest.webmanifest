@@ -1,0 +1,9 @@
+{
+  "name": "NEXUS — Central Pessoal",
+  "short_name": "NEXUS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "description": "Central pessoal de ferramentas."
+}
