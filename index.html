@@ -1,407 +1,326 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090d16">
-<meta name="description" content="NEXUS — sua central pessoal de ferramentas.">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>NEXUS</title>
 
 <style>
-:root {
-  color-scheme:dark;
-  --bg:#090d16;
-  --panel:#111827;
-  --panel2:#172235;
-  --line:#263449;
-  --text:#eef4ff;
-  --muted:#9aabc2;
-  --accent:#69a7ff;
+:root{
+--bg:#090d16;
+--card:#111b2b;
+--line:#24334a;
+--text:#edf3ff;
+--muted:#91a2ba;
+--blue:#5b9cff;
 }
 *{box-sizing:border-box}
-body {
-  margin:0;
-  background:radial-gradient(circle at 80% 0%,#152849 0,transparent 35%),var(--bg);
-  color:var(--text);
-  font:16px system-ui,sans-serif;
-  min-height:100vh;
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:15px system-ui,sans-serif;
+min-height:100vh;
 }
-header{padding:26px 20px 18px;max-width:850px;margin:auto}
-.brand{font-size:12px;letter-spacing:.28em;color:var(--accent);font-weight:800}
-h1{font-size:32px;margin:7px 0 3px;letter-spacing:.08em}
+header{
+padding:25px 20px 18px;
+max-width:850px;
+margin:auto;
+}
+.brand{
+color:var(--blue);
+font-size:11px;
+letter-spacing:3px;
+font-weight:bold;
+}
+h1{font-size:29px;letter-spacing:3px;margin:7px 0}
 header p{color:var(--muted);margin:0}
-main{max-width:850px;margin:auto;padding:0 16px 40px}
-.section-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:22px 4px 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-button{font:inherit;cursor:pointer}
-button.tile {
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:17px;
-  text-align:left;
-  color:var(--text);
-  min-height:126px;
+main{max-width:850px;margin:auto;padding:0 15px 35px}
+.section{
+font-size:12px;
+color:var(--muted);
+letter-spacing:1px;
+margin:20px 3px 12px;
 }
-.tile:active,.action:active{transform:scale(.98)}
-.emoji{font-size:24px}
-.tile strong{display:block;margin:10px 0 4px;font-size:15px}
-.tile small{display:block;color:var(--muted);line-height:1.4}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:14px}
-.panel h2{font-size:17px;margin:0 0 8px}
-.panel p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.action{background:#1d3556;color:#eaf3ff;border:1px solid #34547c;border-radius:11px;padding:10px 13px;font-weight:600;margin:5px 5px 5px 0}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.tile{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:14px;
+padding:16px 12px;
+min-height:112px;
+color:var(--text);
+text-align:left;
+}
+.tile:active{background:#1b2b42}
+.tile span{font-size:23px}
+.tile strong{display:block;margin-top:9px;font-size:14px}
+.tile small{display:block;color:var(--muted);margin-top:4px}
+.panel{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:14px;
+padding:16px;
+margin-top:13px;
+}
+.panel h2{font-size:16px;margin:0 0 8px}
+.panel p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+button{font:inherit;cursor:pointer}
+.action{
+background:#1b3456;
+color:white;
+border:1px solid #345783;
+border-radius:10px;
+padding:11px 14px;
+margin:7px 5px 0 0;
+}
+input,textarea{
+width:100%;
+background:#090f1b;
+border:1px solid var(--line);
+border-radius:10px;
+padding:13px;
+color:white;
+font:inherit;
+margin:9px 0;
+}
+textarea{min-height:115px}
+.result{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+color:#cbdcff;
+font-size:13px;
+line-height:1.6;
+margin-top:13px;
+}
 #toolView{display:none}
-.back{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;margin-bottom:14px}
-input,textarea{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit;margin:8px 0}
-textarea{min-height:110px;resize:vertical}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e5fa;font-size:14px;margin-top:12px;line-height:1.6}
-footer{text-align:center;color:#73849d;font-size:12px;padding:24px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.back{
+background:transparent;
+color:white;
+border:1px solid var(--line);
+border-radius:9px;
+padding:9px 12px;
+margin-bottom:12px;
+}
+footer{
+text-align:center;
+padding:25px;
+color:#70819a;
+font-size:11px;
+}
+@media(min-width:620px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="brand">CENTRAL PESSOAL</div>
-  <h1>NEXUS</h1>
-  <p>Ferramentas úteis. Um só lugar. Do seu jeito.</p>
+<div class="brand">CENTRAL PESSOAL</div>
+<h1>NEXUS</h1>
+<p>Tecnologia, inteligência e ferramentas.</p>
 </header>
 
 <main>
 <section id="home">
-  <div class="section-title">Seu painel</div>
 
-  <div class="grid">
-    <button class="tile" data-tool="analisar">
-      <span class="emoji">🔎</span>
-      <strong>Analisar texto</strong>
-      <small>Organize, examine e entenda mensagens.</small>
-    </button>
+<div class="section">PAINEL PRINCIPAL</div>
 
-    <button class="tile" data-tool="seguranca">
-      <span class="emoji">🛡️</span>
-      <strong>Verificar link</strong>
-      <small>Inspecione um endereço antes de abrir.</small>
-    </button>
+<div class="grid">
 
-    <button class="tile" data-tool="calculos">
-      <span class="emoji">⚡</span>
-      <strong>Calculadora rápida</strong>
-      <small>Faça contas e conversões simples.</small>
-    </button>
+<button class="tile" data-tool="analisar">
+<span>🔎</span>
+<strong>Analisar texto</strong>
+<small>Examine mensagens e textos.</small>
+</button>
 
-    <button class="tile" data-tool="notas">
-      <span class="emoji">🗒️</span>
-      <strong>Bloco privado</strong>
-      <small>Guarde notas neste aparelho.</small>
-    </button>
+<button class="tile" data-tool="seguranca">
+<span>🛡️</span>
+<strong>Segurança</strong>
+<small>Inspecione endereços.</small>
+</button>
 
-    <button class="tile" data-tool="celular">
-      <span class="emoji">📱</span>
-      <strong>Diagnóstico do celular</strong>
-      <small>Atalhos e orientações de manutenção.</small>
-    </button>
+<button class="tile" data-tool="calculos">
+<span>⚡</span>
+<strong>Calculadora</strong>
+<small>Faça cálculos rápidos.</small>
+</button>
 
-    <button class="tile" data-tool="ideias">
-      <span class="emoji">🧠</span>
-      <strong>Laboratório de ideias</strong>
-      <small>Transforme uma ideia em próximos passos.</small>
-    </button>
-  </div>
+<button class="tile" data-tool="notas">
+<span>🗒️</span>
+<strong>Notas privadas</strong>
+<small>Salve informações localmente.</small>
+</button>
 
-  <div class="panel">
-    <h2>Estado do NEXUS</h2>
-    <p id="status">Inicializando ferramentas locais…</p>
-    <div class="actions">
-      <button class="action" id="installBtn" hidden>Instalar NEXUS</button>
-      <button class="action" id="aboutBtn">Sobre o projeto</button>
-    </div>
-  </div>
+<button class="tile" data-tool="celular">
+<span>📱</span>
+<strong>Dispositivo</strong>
+<small>Consulte informações do aparelho.</small>
+</button>
+
+<button class="tile" data-tool="ideias">
+<span>🧠</span>
+<strong>Laboratório</strong>
+<small>Organize seus projetos.</small>
+</button>
+
+</div>
+
+<div class="panel">
+<h2>Estado do sistema</h2>
+<p id="status">NEXUS iniciado.</p>
+</div>
+
 </section>
 
 <section id="toolView">
-  <button class="back" id="backBtn">← Voltar ao painel</button>
-  <div class="panel">
-    <h2 id="toolTitle">Ferramenta</h2>
-    <p id="toolDescription"></p>
-    <div id="toolContent"></div>
-    <div class="result" id="toolResult"></div>
-  </div>
+<button class="back" id="backBtn">← Voltar</button>
+<div class="panel">
+<h2 id="toolTitle"></h2>
+<p id="toolDescription"></p>
+<div id="toolContent"></div>
+<div class="result" id="toolResult"></div>
+</div>
 </section>
 </main>
 
-<footer>NEXUS • Versão 1.1 • Ferramentas locais</footer>
+<footer>NEXUS • VERSÃO 2.0</footer>
 
 <script>
-const $ = s => document.querySelector(s);
+const $=s=>document.querySelector(s);
 
-const home = $('#home');
-const view = $('#toolView');
-
-const definitions = {
-  analisar:[
-    'Analisar texto',
-    'Cole uma mensagem para contar caracteres, palavras e encontrar links.'
-  ],
-  seguranca:[
-    'Verificar link',
-    'Inspecione informações básicas de um endereço antes de abrir.'
-  ],
-  calculos:[
-    'Calculadora rápida',
-    'Faça operações matemáticas simples.'
-  ],
-  notas:[
-    'Bloco privado',
-    'Suas notas ficam salvas neste navegador e aparelho.'
-  ],
-  celular:[
-    'Diagnóstico do celular',
-    'Consulte informações disponíveis pelo navegador.'
-  ],
-  ideias:[
-    'Laboratório de ideias',
-    'Transforme seus objetivos em ações práticas.'
-  ]
+const definitions={
+analisar:['Analisar texto','Examine textos e encontre informações.'],
+seguranca:['Segurança','Verifique características básicas de endereços.'],
+calculos:['Calculadora','Faça operações matemáticas.'],
+notas:['Notas privadas','Suas notas ficam neste navegador.'],
+celular:['Dispositivo','Informações disponíveis pelo navegador.'],
+ideias:['Laboratório','Organize suas ideias e projetos.']
 };
 
-function openTool(key) {
-  const definition = definitions[key];
-  if (!definition) return;
+function openTool(key){
+const [title,desc]=definitions[key];
+$('#toolTitle').textContent=title;
+$('#toolDescription').textContent=desc;
+$('#toolResult').textContent='';
+const c=$('#toolContent');
+c.innerHTML='';
 
-  const [title,desc] = definition;
-
-  $('#toolTitle').textContent = title;
-  $('#toolDescription').textContent = desc;
-  $('#toolResult').textContent = '';
-
-  const content = $('#toolContent');
-  content.innerHTML = '';
-
-  if (key === 'analisar') {
-
-    content.innerHTML = `
-      <textarea id="txt" placeholder="Cole ou escreva seu texto aqui..."></textarea>
-      <button class="action" id="go">Analisar texto</button>
-    `;
-
-    $('#go').onclick = () => {
-      const t = $('#txt').value;
-      const urls = t.match(/https?:\/\/[^\s]+/g) || [];
-      const words = t.trim().match(/\S+/g) || [];
-
-      $('#toolResult').textContent =
-        `Caracteres: ${t.length}
-Palavras: ${words.length}
-Links encontrados: ${urls.length}
-
-Links:
-${urls.join('\n') || 'Nenhum link encontrado.'}
-
-A análise é automática e não confirma se uma mensagem é verdadeira.`;
-    };
-
-  } else if (key === 'seguranca') {
-
-    content.innerHTML = `
-      <input id="url" placeholder="https://exemplo.com">
-      <button class="action" id="go">Inspecionar endereço</button>
-    `;
-
-    $('#go').onclick = () => {
-      const value = $('#url').value.trim();
-
-      try {
-        const u = new URL(value);
-        const flags = [];
-
-        if (u.protocol !== 'https:') flags.push('Não utiliza HTTPS.');
-        if (u.hostname.includes('xn--')) flags.push('Domínio com caracteres internacionais.');
-        if (u.username || u.password) flags.push('Contém credenciais no endereço.');
-        if (u.hostname.split('.').length > 4) flags.push('Possui muitos subdomínios.');
-
-        $('#toolResult').textContent =
-          `Domínio: ${u.hostname}
-Protocolo: ${u.protocol}
-
-Sinais encontrados:
-${flags.join('\n') || 'Nenhum dos sinais básicos foi encontrado.'}
-
-Isso não garante que o site seja seguro.`;
-
-      } catch {
-        $('#toolResult').textContent =
-          'Endereço inválido. Digite um endereço completo, incluindo https://.';
-      }
-    };
-
-  } else if (key === 'calculos') {
-
-    content.innerHTML = `
-      <input id="expr" inputmode="decimal" placeholder="Ex.: (125*3)+40">
-      <button class="action" id="go">Calcular</button>
-    `;
-
-    $('#go').onclick = () => {
-      const e = $('#expr').value.trim();
-
-      if (!e || !/^[0-9+*/().%\s-]+$/.test(e)) {
-        $('#toolResult').textContent = 'Digite uma expressão matemática válida.';
-        return;
-      }
-
-      try {
-        const result = Function('"use strict"; return (' + e + ')')();
-
-        $('#toolResult').textContent =
-          Number.isFinite(result) ? String(result) : 'Resultado inválido.';
-
-      } catch {
-        $('#toolResult').textContent = 'Não foi possível calcular essa expressão.';
-      }
-    };
-
-  } else if (key === 'notas') {
-
-    content.innerHTML = `
-      <textarea id="note" placeholder="Escreva sua nota aqui..."></textarea>
-      <button class="action" id="save">Salvar nota</button>
-      <button class="action" id="load">Abrir nota salva</button>
-      <button class="action" id="delete">Apagar nota</button>
-    `;
-
-    $('#save').onclick = () => {
-      localStorage.setItem('nexus_note', $('#note').value);
-      $('#toolResult').textContent = 'Nota salva neste aparelho.';
-    };
-
-    $('#load').onclick = () => {
-      $('#note').value = localStorage.getItem('nexus_note') || '';
-      $('#toolResult').textContent = 'Nota carregada.';
-    };
-
-    $('#delete').onclick = () => {
-      localStorage.removeItem('nexus_note');
-      $('#note').value = '';
-      $('#toolResult').textContent = 'Nota apagada.';
-    };
-
-  } else if (key === 'celular') {
-
-    content.innerHTML = `
-      <button class="action" id="battery">Informação de bateria</button>
-      <button class="action" id="net">Testar conexão</button>
-    `;
-
-    $('#battery').onclick = async () => {
-      if (!navigator.getBattery) {
-        $('#toolResult').textContent =
-          'Este navegador não disponibiliza informações de bateria.';
-        return;
-      }
-
-      try {
-        const battery = await navigator.getBattery();
-
-        $('#toolResult').textContent =
-          `Bateria: ${Math.round(battery.level * 100)}%
-Carregando: ${battery.charging ? 'Sim' : 'Não'}`;
-      } catch {
-        $('#toolResult').textContent = 'Não foi possível consultar a bateria.';
-      }
-    };
-
-    $('#net').onclick = () => {
-      $('#toolResult').textContent =
-        `Conexão informada pelo navegador: ${navigator.onLine ? 'Online' : 'Offline'}.
-
-Isso não mede a velocidade da internet.`;
-    };
-
-  } else if (key === 'ideias') {
-
-    content.innerHTML = `
-      <textarea id="idea" placeholder="O que você quer criar ou resolver?"></textarea>
-      <button class="action" id="go">Organizar ideia</button>
-    `;
-
-    $('#go').onclick = () => {
-      const t = $('#idea').value.trim();
-
-      $('#toolResult').textContent = t
-        ? `OBJETIVO:
-${t}
-
-PLANO DE AÇÃO:
-
-1. Defina o resultado esperado.
-2. Liste os recursos disponíveis.
-3. Identifique o primeiro obstáculo.
-4. Escolha uma ação pequena.
-5. Coloque a ação em prática.
-6. Analise os resultados.`
-        : 'Escreva sua ideia primeiro.';
-    };
-  }
-
-  home.style.display = 'none';
-  view.style.display = 'block';
-  window.scrollTo(0,0);
+if(key==='analisar'){
+c.innerHTML='<textarea id="txt" placeholder="Digite ou cole um texto"></textarea><button class="action" id="go">Analisar</button>';
+$('#go').onclick=()=>{
+const t=$('#txt').value;
+const words=t.trim().match(/\S+/g)||[];
+const links=t.match(/https?:\/\/[^\s]+/g)||[];
+$('#toolResult').textContent=
+`Caracteres: ${t.length}\nPalavras: ${words.length}\nLinks: ${links.length}\n\n${links.join('\n')}`;
+};
 }
 
-document.querySelectorAll('[data-tool]').forEach(button => {
-  button.addEventListener('click', () => {
-    openTool(button.dataset.tool);
-  });
+if(key==='seguranca'){
+c.innerHTML='<input id="url" placeholder="https://exemplo.com"><button class="action" id="go">Verificar</button>';
+$('#go').onclick=()=>{
+try{
+const u=new URL($('#url').value.trim());
+$('#toolResult').textContent=
+`Domínio: ${u.hostname}\nProtocolo: ${u.protocol}\n\nHTTPS: ${u.protocol==='https:'?'Sim':'Não'}\n\nEsta análise básica não garante segurança.`;
+}catch{
+$('#toolResult').textContent='Digite um endereço válido incluindo https://';
+}
+};
+}
+
+if(key==='calculos'){
+c.innerHTML='<input id="expr" inputmode="decimal" placeholder="Ex.: 120*3+50"><button class="action" id="go">Calcular</button>';
+$('#go').onclick=()=>{
+const e=$('#expr').value.trim();
+if(!/^[0-9+\-*/().%\s]+$/.test(e)){
+$('#toolResult').textContent='Expressão inválida.';
+return;
+}
+try{
+const r=Function('"use strict";return ('+e+')')();
+$('#toolResult').textContent=Number.isFinite(r)?String(r):'Resultado inválido.';
+}catch{
+$('#toolResult').textContent='Não foi possível calcular.';
+}
+};
+}
+
+if(key==='notas'){
+c.innerHTML='<textarea id="note" placeholder="Escreva sua nota..."></textarea><button class="action" id="save">Salvar</button><button class="action" id="load">Carregar</button><button class="action" id="del">Apagar</button>';
+$('#load').onclick=()=>{
+$('#note').value=localStorage.getItem('nexus_note')||'';
+$('#toolResult').textContent='Nota carregada.';
+};
+$('#save').onclick=()=>{
+localStorage.setItem('nexus_note',$('#note').value);
+$('#toolResult').textContent='Nota salva neste aparelho.';
+};
+$('#del').onclick=()=>{
+localStorage.removeItem('nexus_note');
+$('#note').value='';
+$('#toolResult').textContent='Nota apagada.';
+};
+}
+
+if(key==='celular'){
+c.innerHTML='<button class="action" id="net">Ver conexão</button><button class="action" id="battery">Ver bateria</button>';
+$('#net').onclick=()=>{
+$('#toolResult').textContent=navigator.onLine?'Conexão: Online':'Conexão: Offline';
+};
+$('#battery').onclick=async()=>{
+if(!navigator.getBattery){
+$('#toolResult').textContent='Informação de bateria indisponível neste navegador.';
+return;
+}
+try{
+const b=await navigator.getBattery();
+$('#toolResult').textContent=`Bateria: ${Math.round(b.level*100)}%\nCarregando: ${b.charging?'Sim':'Não'}`;
+}catch{
+$('#toolResult').textContent='Não foi possível consultar.';
+}
+};
+}
+
+if(key==='ideias'){
+c.innerHTML='<textarea id="idea" placeholder="Escreva sua ideia..."></textarea><button class="action" id="go">Criar plano</button>';
+$('#go').onclick=()=>{
+const t=$('#idea').value.trim();
+$('#toolResult').textContent=t?
+`OBJETIVO:\n${t}\n\nPLANO:\n1. Definir objetivo.\n2. Identificar recursos.\n3. Planejar etapas.\n4. Começar pequeno.\n5. Avaliar resultados.`:
+'Escreva uma ideia primeiro.';
+};
+}
+
+$('#home').style.display='none';
+$('#toolView').style.display='block';
+window.scrollTo(0,0);
+}
+
+document.querySelectorAll('[data-tool]').forEach(b=>{
+b.onclick=()=>openTool(b.dataset.tool);
 });
 
-$('#backBtn').onclick = () => {
-  view.style.display = 'none';
-  home.style.display = 'block';
-  $('#toolContent').innerHTML = '';
-  window.scrollTo(0,0);
+$('#backBtn').onclick=()=>{
+$('#toolView').style.display='none';
+$('#home').style.display='block';
+$('#toolContent').innerHTML='';
+window.scrollTo(0,0);
 };
 
-$('#aboutBtn').onclick = () => {
-  alert(
-    'NEXUS é sua central pessoal de ferramentas. Esta versão oferece recursos locais e ainda não possui inteligência artificial conectada.'
-  );
-};
-
-let installPrompt = null;
-
-window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault();
-  installPrompt = event;
-  $('#installBtn').hidden = false;
-});
-
-$('#installBtn').onclick = async () => {
-  if (!installPrompt) return;
-
-  await installPrompt.prompt();
-  installPrompt = null;
-  $('#installBtn').hidden = true;
-};
-
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js')
-    .then(() => {
-      $('#status').textContent =
-        'NEXUS iniciado. Ferramentas locais disponíveis.';
-    })
-    .catch(() => {
-      $('#status').textContent =
-        'Ferramentas locais disponíveis. Modo offline ainda não configurado.';
-    });
-} else {
-  $('#status').textContent =
-    'Ferramentas locais disponíveis.';
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('./sw.js')
+.then(()=>$('#status').textContent='Sistema ativo. Ferramentas locais disponíveis.')
+.catch(()=>$('#status').textContent='Ferramentas disponíveis. Offline não configurado.');
 }
 </script>
 
